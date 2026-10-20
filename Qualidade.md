@@ -2,9 +2,9 @@
 
 ## Testes
 
-A validação utiliza Node.js Test Runner, testes HTTP reais e integração PostgreSQL. A suíte verifica:
+A validação utiliza Node.js Test Runner, testes HTTP reais e integração PostgreSQL. A suíte final contém 17 testes, todos aprovados no CI, incluindo os 3 testes que exigem PostgreSQL. A suíte verifica:
 
-- Catálogo, preços em centavos e tratamento de falhas.
+- Catálogo, preços em centavos, arredondamento fracionado consistente com PostgreSQL e tratamento de falhas.
 - Seleção, quantidades, unidades e recuperação local.
 - Pedido transacional, escolha presencial, rejeição de itens e reenvios concorrentes sem duplicação.
 - Fila FIFO, agrupamento, disputa de chamadas, reemissões e conclusão idempotente.
@@ -23,7 +23,7 @@ Os testes PostgreSQL são ignorados localmente quando `TEST_DATABASE_URL` não e
 
 ## Integração contínua
 
-A [execução 39448552081](https://github.com/kantxlx/AO-PONTO/actions/runs/39448552081), no commit `9642934`, terminou com sucesso nas etapas:
+A [execução 39450460614](https://github.com/kantxlx/AO-PONTO/actions/runs/39450460614), no commit `e73ef56`, terminou com sucesso nas etapas:
 
 1. PostgreSQL 17 e instalação das dependências.
 2. Migrações aplicadas duas vezes e seed.
@@ -45,3 +45,4 @@ O teste de carga executa 200 consultas ao catálogo com 5 clientes simultâneos 
 O CI repete o cenário usando PostgreSQL. A homologação em equipamentos do estabelecimento, endereço público/HTTPS e backups externos agendados dependem da implantação escolhida. A configuração e o ensaio de recuperação estão em [Operação](Operacao).
 
 [Início](Home)
+
