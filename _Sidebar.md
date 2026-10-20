@@ -5,6 +5,7 @@
 - [Início](Home)
 - [Visão geral](Visao-geral)
 - [Casos de uso](Casos-de-uso)
+- [Interface e experiência](Interface-e-experiencia)
 - [Regras de negócio](Regras-de-negocio)
 
 **Documentação técnica**

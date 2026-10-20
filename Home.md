@@ -10,6 +10,7 @@ O **Ao Ponto** conecta o pedido do cliente à organização do balcão. O client
 | ---------------------------------------- | ---------------------------------------------- |
 | Objetivos e usuários                     | [Visão geral](Visao-geral)                     |
 | Fluxos UC01–UC14                         | [Casos de uso](Casos-de-uso)                   |
+| Telas, identidade e navegação             | [Interface e experiência](Interface-e-experiencia) |
 | Quantidades, preços, pedidos e senhas    | [Regras de negócio](Regras-de-negocio)         |
 | Camadas e responsabilidades              | [Arquitetura](Arquitetura)                     |
 | Tabelas, relacionamentos e migrações     | [Banco de dados](Banco-de-dados)               |

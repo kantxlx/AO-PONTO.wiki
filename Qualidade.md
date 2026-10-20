@@ -2,10 +2,11 @@
 
 ## Testes
 
-A validação utiliza Node.js Test Runner, testes HTTP reais e integração PostgreSQL. A suíte final contém 17 testes, todos aprovados no CI, incluindo os 3 testes que exigem PostgreSQL. A suíte verifica:
+A validação utiliza Node.js Test Runner, testes HTTP reais e integração PostgreSQL. A suíte contém 19 testes, incluindo os 3 testes que exigem PostgreSQL. A suíte verifica:
 
 - Catálogo, preços em centavos, arredondamento fracionado consistente com PostgreSQL e tratamento de falhas.
 - Seleção, quantidades, unidades e recuperação local.
+- Preços administrativos com vírgula/ponto e rejeição de entradas ambíguas ou frações de centavo.
 - Pedido transacional, escolha presencial, rejeição de itens e reenvios concorrentes sem duplicação.
 - Fila FIFO, agrupamento, disputa de chamadas, reemissões e conclusão idempotente.
 - Expiração automática e recuperação da mesma senha.
@@ -23,7 +24,7 @@ Os testes PostgreSQL são ignorados localmente quando `TEST_DATABASE_URL` não e
 
 ## Integração contínua
 
-A [execução 39450460614](https://github.com/kantxlx/AO-PONTO/actions/runs/39450460614), no commit `e73ef56`, terminou com sucesso nas etapas:
+A [execução 39475445052](https://github.com/kantxlx/AO-PONTO/actions/runs/39475445052), no commit `5b272d3`, aprovou as etapas:
 
 1. PostgreSQL 17 e instalação das dependências.
 2. Migrações aplicadas duas vezes e seed.
@@ -35,6 +36,8 @@ A [execução 39450460614](https://github.com/kantxlx/AO-PONTO/actions/runs/3945
 ## Conferência no navegador
 
 Foram conferidos seleção de 0,500 kg de picanha (R$ 39,95), confirmação e emissão de senha, escolha presencial no atendimento, chamada no painel e acesso à administração.
+
+Na interface renovada, foram conferidos notebook e viewport de celular (390 × 844), edição para 0,750 kg de picanha (R$ 59,93), revisão antes da emissão, recuperação do comprovante após recarregar, chamada e confirmação da entrega, gravação de preço com vírgula e de configurações de expediente. As oito imagens do catálogo carregaram sem erros de console no ensaio.
 
 Também foi interrompido o servidor local de teste: o cardápio reabriu pelo cache, a confirmação ficou pendente sem emitir senha e, após restabelecer o servidor, o envio automático confirmou o pedido e exibiu o link/QR code.
 
