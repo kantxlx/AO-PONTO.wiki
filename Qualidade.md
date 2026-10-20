@@ -24,7 +24,7 @@ Os testes PostgreSQL são ignorados localmente quando `TEST_DATABASE_URL` não e
 
 ## Integração contínua
 
-A [execução 39475445052](https://github.com/kantxlx/AO-PONTO/actions/runs/39475445052), no commit `5b272d3`, aprovou as etapas:
+A [execução 39484532758](https://github.com/kantxlx/AO-PONTO/actions/runs/39484532758), no commit `d631d7a`, aprovou as etapas:
 
 1. PostgreSQL 17 e instalação das dependências.
 2. Migrações aplicadas duas vezes e seed.
@@ -42,6 +42,8 @@ Na interface renovada, foram conferidos notebook e viewport de celular (390 × 8
 Também foi interrompido o servidor local de teste: o cardápio reabriu pelo cache, a confirmação ficou pendente sem emitir senha e, após restabelecer o servidor, o envio automático confirmou o pedido e exibiu o link/QR code.
 
 ## Desempenho e limites
+
+O fluxo de totem também foi conferido com carrinho separado, senha em tela inteira, reinício automático após 30 segundos, botão **Novo pedido** e recarga preservando o prazo restante. Os pedidos 003 (0,500 kg de picanha, R$ 39,95) e 004 (0,500 kg de alcatra, R$ 24,95) apareceram na fila do atendimento no ensaio demonstrativo. O reinício da tela deixou o carrinho vazio e manteve os pedidos enviados na fila.
 
 O teste de carga executa 200 consultas ao catálogo com 5 clientes simultâneos e verifica resposta abaixo de 3 segundos naquele ambiente. No ensaio local em memória, o percentil 95 ficou em 35,5 ms e a resposta máxima em 63,1 ms. Esses números descrevem esse ensaio e não são garantia de desempenho em outra máquina ou instalação.
 

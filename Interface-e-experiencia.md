@@ -6,7 +6,9 @@ O Ao Ponto utiliza vermelho vinho, madeira, fundo marfim e títulos com serifa, 
 
 O cliente consulta fotos ilustrativas, pesquisa cortes e descrições, filtra categorias ou disponibilidade e ordena por preço ou nome. A seleção oferece quantidades sugeridas e subtotal imediato. O resumo permite editar quantidades antes de abrir a revisão final.
 
-No celular, o botão inferior abre o pedido em uma gaveta. A janela de revisão mostra itens, total estimado e escolha presencial antes de **Confirmar e gerar senha**. Depois da confirmação, o comprovante apresenta QR code, acompanhamento, cópia do link e impressão. A mesma aba recupera o comprovante ao recarregar a página, desde que o pedido ainda exista no servidor.
+O botão **Ir para o carrinho** abre uma tela própria no notebook e no celular. O cliente pode editar quantidades, remover itens, indicar escolha presencial e continuar escolhendo antes de usar **Enviar pedido ao açougue**.
+
+Após a confirmação do servidor, a senha ocupa a tela inteira, com a mensagem **Pedido enviado ao açougue!**, QR code e botão **Novo pedido**. Uma contagem de 30 segundos libera automaticamente o totem para o próximo cliente, limpando seleção e filtros. O pedido enviado permanece na fila da equipe. Recarregar durante a confirmação preserva somente o tempo restante desse prazo. Em falhas de conexão, a confirmação continua pendente sem emitir senha local.
 
 ## Atendimento e gestão
 
