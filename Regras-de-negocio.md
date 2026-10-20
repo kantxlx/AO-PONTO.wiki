@@ -2,12 +2,12 @@
 
 ## Catálogo
 
-| Regra | Descrição |
-| --- | --- |
+| Regra           | Descrição                                                 |
+| --------------- | --------------------------------------------------------- |
 | Disponibilidade | Cortes indisponíveis não podem entrar em uma nova seleção |
-| Ativação | Cortes desativados deixam o catálogo público |
-| Unidade | Cada seleção utiliza uma unidade permitida pelo corte |
-| Busca | A busca por nome ignora diferenças de caixa e acentos |
+| Ativação        | Cortes desativados deixam o catálogo público              |
+| Unidade         | Cada seleção utiliza uma unidade permitida pelo corte     |
+| Busca           | A busca por nome ignora diferenças de caixa e acentos     |
 
 ## Quantidades e valores
 
@@ -55,3 +55,9 @@ O esquema contém uma configuração central com fuso `America/Sao_Paulo`, 15 se
 Recuperar a seleção no navegador não equivale a sincronizar pedidos offline. O requisito de continuidade exige distinguir pedido pendente de envio e pedido confirmado, reenviar sem duplicação e obter a senha definitiva do servidor.
 
 [Voltar ao início](Home) · [Casos de uso](Casos-de-uso)
+
+## Conexão e confirmação
+
+O navegador mantém a confirmação pendente com uma chave UUID. A sincronização reutiliza a chave e o hash do conteúdo para impedir duplicação. A senha só é exibida após resposta do servidor. Na reconexão, horário, disponibilidade e preços são validados novamente.
+
+O modo automático é opcional e inicia desativado. Ao esgotar as reemissões, a senha expira. A equipe pode recolocá-la na fila preservando o número e o histórico; os contadores acumulados não são apagados.

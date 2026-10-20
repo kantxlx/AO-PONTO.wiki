@@ -1,14 +1,14 @@
 # Casos de uso
 
-Esta página especifica os contratos funcionais do Ao Ponto. Os critérios descrevem o comportamento exigido dos fluxos; não representam, por si só, comprovação de implementação ou teste. Os endpoints disponíveis estão na [API](API).
+Esta página documenta os fluxos funcionais do Ao Ponto, implementados no totem, atendimento e administração. Os contratos HTTP estão na [API](API); os testes e a execução do CI estão em [Qualidade](Qualidade).
 
 ## Índice
 
-| Grupo | Casos de uso |
-| --- | --- |
-| Autoatendimento | UC01, UC02, UC03 e UC05 |
-| Atendimento | UC04, UC06, UC07, UC08 e UC09 |
-| Administração | UC10, UC11, UC12, UC13 e UC14 |
+| Grupo           | Casos de uso                  |
+| --------------- | ----------------------------- |
+| Autoatendimento | UC01, UC02, UC03 e UC05       |
+| Atendimento     | UC04, UC06, UC07, UC08 e UC09 |
+| Administração   | UC10, UC11, UC12, UC13 e UC14 |
 
 ## UC01 — Consultar cardápio
 

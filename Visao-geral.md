@@ -14,11 +14,11 @@ O atendimento em açougues envolve a escolha de cortes, a indicação de quantid
 
 ## Atores
 
-| Ator | Responsabilidade no domínio |
-| --- | --- |
-| Cliente | Consultar o cardápio, selecionar cortes, indicar quantidades e acompanhar o atendimento |
-| Funcionário | Consultar pedidos, organizar o preparo e executar chamadas de senhas |
-| Gerente | Administrar cortes, horários e parâmetros operacionais |
+| Ator        | Responsabilidade no domínio                                                             |
+| ----------- | --------------------------------------------------------------------------------------- |
+| Cliente     | Consultar o cardápio, selecionar cortes, indicar quantidades e acompanhar o atendimento |
+| Funcionário | Consultar pedidos, organizar o preparo e executar chamadas de senhas                    |
+| Gerente     | Administrar cortes, horários e parâmetros operacionais                                  |
 
 ## Escopo funcional
 
@@ -28,14 +28,14 @@ O escopo do Ao Ponto é o autoatendimento e o fluxo do balcão. Pagamento, emiss
 
 ## Ambiente de referência
 
-| Item | Referência |
-| --- | --- |
-| Interface | Navegador web em computadores e totens |
-| Idioma | Português brasileiro |
-| Fuso operacional | `America/Sao_Paulo` |
-| Persistência | PostgreSQL 17 |
-| Volume estimado no documento de arquitetura | 5 usuários simultâneos e 200 acessos diários |
-| Meta de transação | Até 3 segundos, sujeita à validação no ambiente de implantação |
+| Item                                        | Referência                                                     |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| Interface                                   | Navegador web em computadores e totens                         |
+| Idioma                                      | Português brasileiro                                           |
+| Fuso operacional                            | `America/Sao_Paulo`                                            |
+| Persistência                                | PostgreSQL 17                                                  |
+| Volume estimado no documento de arquitetura | 5 usuários simultâneos e 200 acessos diários                   |
+| Meta de transação                           | Até 3 segundos, sujeita à validação no ambiente de implantação |
 
 Esses valores são requisitos e estimativas de dimensionamento, não resultados de um teste de carga.
 

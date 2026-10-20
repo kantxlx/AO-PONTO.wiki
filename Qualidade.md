@@ -1,51 +1,47 @@
-# Qualidade e validação
+# Qualidade
 
-## Estratégia
+## Testes
 
-| Nível | O que verifica |
-| --- | --- |
-| Regras de seleção | Quantidades, unidades, soma de itens e recuperação local |
-| API | Contrato do catálogo e resposta em caso de falha |
-| Integração PostgreSQL | Persistência do catálogo, chaves, restrições e integridade |
-| Build | Compilação da interface para distribuição |
-| Revisão visual | Fluxo de seleção e apresentação no navegador |
+A validação utiliza Node.js Test Runner, testes HTTP reais e integração PostgreSQL. A suíte verifica:
 
-## Executar
+- Catálogo, preços em centavos e tratamento de falhas.
+- Seleção, quantidades, unidades e recuperação local.
+- Pedido transacional, escolha presencial, rejeição de itens e reenvios concorrentes sem duplicação.
+- Fila FIFO, agrupamento, disputa de chamadas, reemissões e conclusão idempotente.
+- Expiração automática e recuperação da mesma senha.
+- Login, cookie, origem, perfil de funcionário e último gerente ativo.
+- Catálogo histórico, desativação, horários e integridade SQL.
+- SSE e consulta pública de acompanhamento sem itens privados.
+- Carga de 200 consultas com 5 clientes simultâneos.
 
 ```powershell
 npm.cmd test
 npm.cmd run build
 ```
 
-Os testes de PostgreSQL exigem `TEST_DATABASE_URL` e um banco isolado com migrações e seed aplicados. Sem a variável, esses testes são explicitamente ignorados.
+Os testes PostgreSQL são ignorados localmente quando `TEST_DATABASE_URL` não existe. Essa variável deve apontar somente para um banco de teste com migrações e seed.
 
 ## Integração contínua
 
-O workflow em `.github/workflows/ci.yml`:
+A [execução 39448552081](https://github.com/kantxlx/AO-PONTO/actions/runs/39448552081), no commit `9642934`, terminou com sucesso nas etapas:
 
-1. Provisiona PostgreSQL 17.
-2. Instala as dependências pelo lockfile.
-3. Executa migrações duas vezes para conferir reexecução.
-4. Carrega o catálogo de desenvolvimento.
-5. Executa os testes da API, seleção e integridade.
-6. Gera o build do frontend.
+1. PostgreSQL 17 e instalação das dependências.
+2. Migrações aplicadas duas vezes e seed.
+3. Testes de API, domínio, seleção, concorrência e PostgreSQL.
+4. Build Vite.
+5. `pg_dump` e restauração em um banco novo isolado.
+6. Build da imagem Docker e verificação de prontidão, catálogo e página compilada.
 
-A execução [37844664503](https://github.com/kantxlx/AO-PONTO/actions/runs/37844664503) aprovou a arquitetura em camadas e as migrações no commit `d58cf92`.
+## Conferência no navegador
 
-## Casos de integridade
+Foram conferidos seleção de 0,500 kg de picanha (R$ 39,95), confirmação e emissão de senha, escolha presencial no atendimento, chamada no painel e acesso à administração.
 
-- E-mail duplicado com diferença de caixa é rejeitado.
-- Chave de idempotência repetida é rejeitada.
-- Quantidade zero e unidade fracionária são rejeitadas.
-- Subtotal de 0,500 kg a R$ 79,90 é R$ 39,95.
-- Corte referenciado por item não pode ser excluído.
-- Um pedido não recebe duas senhas.
-- Horários invertidos e configurações adicionais inválidas são rejeitados.
+Também foi interrompido o servidor local de teste: o cardápio reabriu pelo cache, a confirmação ficou pendente sem emitir senha e, após restabelecer o servidor, o envio automático confirmou o pedido e exibiu o link/QR code.
 
-Os testes utilizam transação com rollback. Eles verificam restrições do banco; não equivalem a um teste completo de atendimento nem a uma medição de desempenho.
+## Desempenho e limites
 
-## Critério de manutenção
+O teste de carga executa 200 consultas ao catálogo com 5 clientes simultâneos e verifica resposta abaixo de 3 segundos naquele ambiente. No ensaio local em memória, o percentil 95 ficou em 35,5 ms e a resposta máxima em 63,1 ms. Esses números descrevem esse ensaio e não são garantia de desempenho em outra máquina ou instalação.
 
-Mudanças de contrato devem atualizar testes e documentação. Alterações do esquema utilizam novas migrações, sem editar scripts já aplicados. A homologação no ambiente do estabelecimento complementa a validação automatizada.
+O CI repete o cenário usando PostgreSQL. A homologação em equipamentos do estabelecimento, endereço público/HTTPS e backups externos agendados dependem da implantação escolhida. A configuração e o ensaio de recuperação estão em [Operação](Operacao).
 
-[Voltar ao início](Home) · [Perguntas frequentes](Perguntas-frequentes)
+[Início](Home)

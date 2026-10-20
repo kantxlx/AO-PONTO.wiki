@@ -53,3 +53,11 @@ Não. Ele carrega somente cortes fictícios ausentes. Nenhuma conta padrão é c
 Consulte [Regras de negócio](Regras-de-negocio) e [Casos de uso](Casos-de-uso). O [Trello](https://trello.com/b/KojhXpU7/ao-ponto) acompanha o trabalho de implementação.
 
 [Voltar ao início](Home)
+
+## Como acessar a equipe na demonstração?
+
+E-mail `gerente@demo.local` e senha `DemoAoPonto2026!`. Essa conta existe somente no modo em memória. No PostgreSQL, cadastre o primeiro gerente com `npm.cmd run admin:create`, conforme [Instalação](Instalacao-e-execucao).
+
+## Os dados ficam salvos?
+
+No PostgreSQL, sim. No modo demo, todos os dados do servidor são apagados ao encerrar. Uma confirmação pendente no navegador não é um pedido confirmado; ela aguarda sincronização e validação do servidor.

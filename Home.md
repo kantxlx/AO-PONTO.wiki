@@ -2,39 +2,40 @@
 
 ### Sistema de autoatendimento e organização do atendimento em açougues
 
-O **Ao Ponto** reúne a experiência do cliente no totem e a organização do atendimento no balcão em uma arquitetura web. Esta wiki apresenta o domínio, os casos de uso, as regras de negócio, a estrutura do software e os procedimentos de execução.
-
----
+O **Ao Ponto** conecta o pedido do cliente à organização do balcão. O cliente consulta os cortes, compõe a seleção e recebe uma senha; a equipe acompanha a fila e o preparo; o gerente administra o catálogo, a equipe e os horários.
 
 ## Explore a documentação
 
-| Para conhecer… | Consulte |
-| --- | --- |
-| O problema, os objetivos e os usuários | [Visão geral](Visao-geral) |
-| Os fluxos do cliente, funcionário e gerente | [Casos de uso](Casos-de-uso) |
-| Quantidades, preços, pedidos e senhas | [Regras de negócio](Regras-de-negocio) |
-| Camadas, responsabilidades e organização das pastas | [Arquitetura](Arquitetura) |
-| Tabelas, relacionamentos e migrações | [Banco de dados](Banco-de-dados) |
-| Instalação e execução no notebook | [Instalação e execução](Instalacao-e-execucao) |
-| Contratos HTTP e exemplos de resposta | [API](API) |
-| Testes, integridade e integração contínua | [Qualidade](Qualidade) |
-| Problemas comuns e suas soluções | [Perguntas frequentes](Perguntas-frequentes) |
+| Para conhecer…                           | Consulte                                       |
+| ---------------------------------------- | ---------------------------------------------- |
+| Objetivos e usuários                     | [Visão geral](Visao-geral)                     |
+| Fluxos UC01–UC14                         | [Casos de uso](Casos-de-uso)                   |
+| Quantidades, preços, pedidos e senhas    | [Regras de negócio](Regras-de-negocio)         |
+| Camadas e responsabilidades              | [Arquitetura](Arquitetura)                     |
+| Tabelas, relacionamentos e migrações     | [Banco de dados](Banco-de-dados)               |
+| Instalação e uso no notebook             | [Instalação e execução](Instalacao-e-execucao) |
+| Endpoints e exemplos                     | [API](API)                                     |
+| Testes e integração contínua             | [Qualidade](Qualidade)                         |
+| Docker, backup e recuperação             | [Operação](Operacao)                           |
+| Indicadores e acompanhamento por QR code | [Extensões](Extensoes)                         |
+| Solução de problemas                     | [Perguntas frequentes](Perguntas-frequentes)   |
 
 ## Áreas do sistema
 
-**Autoatendimento:** consulta do catálogo e composição da seleção de cortes pelo cliente.
-
-**Atendimento:** domínio dos pedidos, preparação e chamadas de senhas pelos funcionários.
-
-**Administração:** domínio dos usuários, catálogo e configurações operacionais do estabelecimento.
-
 ```mermaid
 flowchart LR
-    Cliente[Cliente / Totem] --> Aplicacao[Ao Ponto]
-    Funcionario[Funcionário / Atendimento] --> Aplicacao
-    Gerente[Gerente / Administração] --> Aplicacao
-    Aplicacao --> Persistencia[(PostgreSQL)]
+  C[Cliente] --> T[Cardápio e seleção]
+  T --> P[Pedido e senha]
+  P --> F[Atendimento e preparo]
+  F --> S[Painel de senhas]
+  G[Gerente] --> A[Catálogo, equipe e horários]
+  P --> DB[(PostgreSQL)]
+  A --> DB
+  F --> DB
+  P --> Q[Link e QR code]
 ```
+
+O painel recebe chamadas por SSE e se reconecta após falhas. A confirmação pendente no navegador reutiliza a mesma chave na sincronização; a senha é emitida pelo servidor depois de validar o pedido.
 
 ## Acesso rápido
 
@@ -43,8 +44,6 @@ npm.cmd ci --include=dev
 npm.cmd run demo
 ```
 
-Abra **http://127.0.0.1:4173**. O modo de demonstração utiliza catálogo fictício e permite consultar e selecionar cortes, sem exigir PostgreSQL.
+Abra **http://127.0.0.1:4173**. A demonstração usa dados fictícios em memória, apagados ao encerrar. Na área Atendimento, use `gerente@demo.local` e `DemoAoPonto2026!`. Para persistência, configure PostgreSQL e crie o primeiro gerente conforme o guia de instalação.
 
----
-
-[Código-fonte](https://github.com/kantxlx/AO-PONTO) · [Planejamento](https://trello.com/b/KojhXpU7/ao-ponto) · [Validação automática](https://github.com/kantxlx/AO-PONTO/actions)
+[Código-fonte](https://github.com/kantxlx/AO-PONTO) · [Trello](https://trello.com/b/KojhXpU7/ao-ponto) · [Validação automática](https://github.com/kantxlx/AO-PONTO/actions)

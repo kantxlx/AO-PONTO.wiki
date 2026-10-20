@@ -22,3 +22,8 @@
 ---
 
 [Repositório](https://github.com/kantxlx/AO-PONTO) · [Trello](https://trello.com/b/KojhXpU7/ao-ponto)
+
+**Operação e acompanhamento**
+
+- [Implantação e recuperação](Operacao)
+- [Monitoramento e QR code](Extensoes)
