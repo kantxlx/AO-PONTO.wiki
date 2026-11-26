@@ -2,6 +2,10 @@
 
 ### Sistema de autoatendimento e organização do atendimento em açougues
 
+**Participantes:** Cauã Assunção e Welly Aguiar.
+
+[Documento de arquitetura atualizado - versão 2.0 (PDF)](https://github.com/kantxlx/AO-PONTO/blob/main/output/pdf/ArquiteturaAoPonto-Atualizada.pdf)
+
 O **Ao Ponto** conecta o pedido do cliente à organização do balcão. O cliente consulta os cortes, compõe a seleção e recebe uma senha; a equipe acompanha a fila e o preparo; o gerente administra o catálogo, a equipe e os horários.
 
 ## Explore a documentação
